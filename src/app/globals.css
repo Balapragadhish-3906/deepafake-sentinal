@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 188 86% 53%;
+    --primary-foreground: 222 47% 4%;
+    --secondary: 158 64% 52%;
+    --secondary-foreground: 222 47% 4%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 188 86% 53%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 188 86% 53% / 0.15;
+    --input: 217 32% 17%;
+    --ring: 188 86% 53%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 selection:text-primary;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline font-bold tracking-tight;
+  }
+}
+
+.cyber-glass {
+  @apply bg-slate-900/60 backdrop-blur-md border border-cyan-500/20 shadow-[0_0_15px_rgba(34,211,238,0.05)];
+}
+
+.cyber-glow-primary {
+  @apply shadow-[0_0_15px_rgba(34,211,238,0.3)];
+}
+
+.cyber-glow-secondary {
+  @apply shadow-[0_0_15px_rgba(52,211,153,0.3)];
+}
+
+.cyan-text-glow {
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+
+.emerald-text-glow {
+  text-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+.grid-bg {
+  background-image: radial-gradient(circle at 2px 2px, rgba(34, 211, 238, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}

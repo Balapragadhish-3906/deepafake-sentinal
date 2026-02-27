@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // User profiles - Only owners can manage their profiles
+    match /users/{userId} {
+      allow get, create, update: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Private Scans - Strictly owner-only access
+    match /scans/{scanId} {
+      // Create: user must be signed in and the document's userId must match their UID
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      
+      // Read (get and list): allow only if the document belongs to the signed-in user
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      // Delete: only the owner can delete
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      // Updates are restricted for audit integrity
+      allow update: if false;
+    }
+
+    // Global Anonymized Incidents (SOC Feed)
+    match /incidents/{incidentId} {
+      // Global feed is readable by all authenticated analysts for collective security
+      allow read: if isSignedIn();
+      // Only the system can create incidents (simulated by allowing signed-in for now)
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}
